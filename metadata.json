@@ -1,0 +1,6 @@
+{
+  "name": "Government of Sindh — E-System App Portal",
+  "description": "Official Government of Sindh portal for E-System mobile application access and in-person employee verification instructions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

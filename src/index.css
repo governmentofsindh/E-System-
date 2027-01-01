@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Public Sans", "Noto Naskh Arabic", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", "Noto Naskh Arabic", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-rtl: "Noto Naskh Arabic", "Public Sans", sans-serif;
+
+  --color-sindh-green: #006B3C;
+  --color-sindh-green-dark: #004F2C;
+  --color-sindh-green-soft: #EEF5F1;
+  --color-ink: #141A17;
+  --color-ink-muted: #4B5550;
+  --color-canvas: #F6F7F6;
+  --color-rule: #D8DFDA;
+  --color-alert: #991B1B;
+  --color-alert-bg: #FEF2F2;
+  --color-alert-border: #F5C2C2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  [dir="rtl"] {
+    font-family: var(--font-rtl);
+  }
+
+  [dir="rtl"] .font-serif {
+    font-family: var(--font-rtl);
+  }
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-enter {
+  animation: panelEnter 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-panel-enter {
+    animation: none;
+  }
+}
+
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}
